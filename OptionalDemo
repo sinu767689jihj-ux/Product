@@ -1,0 +1,67 @@
+package OptionalClassDemo;
+public class Product {
+    private int pid;
+    private String name;
+    private double price;
+    private boolean expired;
+    Product(int pid,String name,double price,boolean expired){
+        this.pid=pid;
+        this.name=name;
+        this.price=price;
+        this.expired=expired;
+    }
+    int getPid()
+    {
+        return pid;
+    }
+    String getName()
+    {
+        return name;
+    }
+    double getPrice()
+    {
+        return price;
+    }
+    boolean isExpired()
+    {
+        return expired;
+    }
+    public String toString()
+    {
+        return "Product{"+"pid="+pid+",name="+name+",price="+price+",expired="+expired+"}";
+    }
+}
+package OptionalClassDemo;
+
+import java.util.ArrayList;
+import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+public class OptionalDemo {
+
+    public Optional<String> getAllProduct() {
+
+        ArrayList<Product> product = new ArrayList<>();
+        product.add(new Product(123, "Good Day", 10.0, false));
+        product.add(new Product(323, "Parle", 10.0, true));
+        product.add(new Product(653, "Coca Cola", 20.0, true));
+        product.add(new Product(524, "Pepsi", 50.0, false));
+        product.add(new Product(342, "Lays", 10.0, true));
+
+        Predicate<Product> isAvailable = p -> !p.isExpired();
+
+        String result = product.stream()
+                .filter(isAvailable)
+                .map(Product::getName)
+                .collect(Collectors.joining("<->"));
+
+        return result.isEmpty() ? Optional.empty() : Optional.of(result);
+    }
+
+    public static void main(String[] args) {
+        new OptionalDemo()
+            .getAllProduct()
+            .ifPresent(r -> System.out.println("Available Products: " + r));
+    }
+}
